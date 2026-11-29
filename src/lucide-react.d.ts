@@ -1,0 +1,4 @@
+declare module 'lucide-react' {
+  import type { ComponentType } from 'react';
+  export const ArrowRight: ComponentType<any>; export const Bell: ComponentType<any>; export const Check: ComponentType<any>; export const ChevronDown: ComponentType<any>; export const Clock3: ComponentType<any>; export const ExternalLink: ComponentType<any>; export const Heart: ComponentType<any>; export const MapPin: ComponentType<any>; export const Menu: ComponentType<any>; export const Minus: ComponentType<any>; export const PackageCheck: ComponentType<any>; export const Plus: ComponentType<any>; export const Search: ComponentType<any>; export const Settings2: ComponentType<any>; export const ShoppingBag: ComponentType<any>; export const Sparkles: ComponentType<any>; export const Store: ComponentType<any>; export const Trash2: ComponentType<any>; export const Truck: ComponentType<any>; export const UserRound: ComponentType<any>; export const X: ComponentType<any>;
+}

@@ -1,0 +1,2 @@
+@import "tailwindcss";
+html{scroll-behavior:smooth}#root{min-height:100vh}::selection{background:#d9f06a;color:#201c1b}
