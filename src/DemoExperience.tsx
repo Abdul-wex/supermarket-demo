@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import App from './App.tsx';
 import { ShoppingAssistant } from './features/assistant/ShoppingAssistant';
+import { PremiumStorefront } from './features/storefront/PremiumStorefront';
 
 export default function DemoExperience() {
   const [cart, setCart] = useState<Record<string, number>>(() => {
@@ -12,5 +13,7 @@ export default function DemoExperience() {
     localStorage.setItem('maji-cart', JSON.stringify(next));
     window.location.reload();
   };
-  return <><App /><ShoppingAssistant cart={cart} onAdd={add} /></>;
+  const view = new URLSearchParams(window.location.search).get('view');
+  const showPremiumShop = !view || view === 'shop';
+  return <><App />{showPremiumShop && <PremiumStorefront cart={cart} />}<ShoppingAssistant cart={cart} onAdd={add} /></>;
 }

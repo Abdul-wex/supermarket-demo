@@ -1,0 +1,95 @@
+:root {
+  /* Modern Gourmet Luxury palette */
+  --color-deep-emerald: #123B32;
+  --color-soft-porcelain: #FAF8F2;
+  --color-rich-charcoal: #242824;
+  --color-champagne-gold: #C6A46A;
+  --color-terracotta: #B96F4B;
+  --color-warm-beige: #E8E2D6;
+  --color-white: #FFFFFF;
+
+  /* Backwards-compatible semantic aliases used by existing components */
+  --ink: var(--color-rich-charcoal);
+  --paper: var(--color-soft-porcelain);
+  --lime: var(--color-champagne-gold);
+  --clay: var(--color-terracotta);
+  --indigo: var(--color-deep-emerald);
+  --mist: var(--color-warm-beige);
+  --line: var(--color-warm-beige);
+  --white: var(--color-white);
+
+  /* 4px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --radius-control: 2px;
+  --radius-surface: 4px;
+  --radius-pill: 999px;
+  --shadow-subtle: 0 8px 24px rgb(36 40 36 / 8%);
+  --shadow-elevated: 0 18px 40px rgb(36 40 36 / 10%);
+  --focus-ring: 0 0 0 3px rgb(198 164 106 / 38%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-soft-porcelain);
+  color: var(--color-rich-charcoal);
+  font-family: 'DM Sans', sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  border-radius: var(--radius-control);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-champagne-gold);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(36 40 36 / 52%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
