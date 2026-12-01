@@ -28,7 +28,8 @@ export function PremiumStorefront({ cart }: Props) {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const campaign = campaigns[active];
   const filtered = useMemo(() => products.filter(product => (category === 'All' || product.category === category) && `${product.name} ${product.category}`.toLowerCase().includes(query.toLowerCase())), [category, query]);
-  const offers = filtered.filter(product => product.promoPrice);
+  // The catalogue view must render the complete filtered catalogue; offers remain marked on each product card.
+  const offers: Product[] = filtered;
   const campaignProducts = campaign.productIds.map(productById);
   const move = (direction: number) => setActive(current => (current + direction + campaigns.length) % campaigns.length);
   useEffect(() => { if (paused) return; const timer = window.setInterval(() => move(1), 6500); return () => window.clearInterval(timer); }, [paused]);
